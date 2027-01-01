@@ -143,6 +143,10 @@ nav a:hover { color: var(--copper); text-decoration: underline; text-underline-o
 .shots img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .shots figcaption { margin-top: 12px; font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
 .shots strong { display: block; font-size: 1.05rem; color: var(--graphite); }
+.shots.steps { padding: 0; list-style: none; }
+.shots.steps img { aspect-ratio: 4 / 3; object-fit: cover; }
+.guide { padding-top: 40px; }
+.guide .soon { max-width: none; margin-bottom: 28px; }
 .folio { margin: 28px 0 0; }
 .folio > div { display: grid; grid-template-columns: 200px 1fr; gap: 8px 32px; padding-block: 22px; border-top: 1px solid var(--line); }
 .folio dt { font-weight: 700; }
