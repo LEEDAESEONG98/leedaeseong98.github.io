@@ -142,8 +142,10 @@ add(body, lathe((p) => {
   p.quadraticCurveTo(0.975, 2.39, 0.975, 2.45); p.lineTo(0.975, 2.53); p.quadraticCurveTo(0.975, 2.63, 0.87, 2.63);
   p.lineTo(0.72, 2.63); p.quadraticCurveTo(0.67, 2.63, 0.67, 2.57);
 }), steel);
-add(body, new THREE.CylinderGeometry(0.69, 0.69, 0.05, 64), rubber, 0, 2.56);
-add(body, lathe((p) => {
+const lid = new THREE.Group();
+body.add(lid);
+add(lid, new THREE.CylinderGeometry(0.69, 0.69, 0.05, 64), rubber, 0, 2.56);
+add(lid, lathe((p) => {
   p.moveTo(0.55, 2.57); p.quadraticCurveTo(0.5, 2.59, 0.47, 2.64); p.lineTo(0.43, 2.8);
   p.quadraticCurveTo(0.41, 2.86, 0.33, 2.86); p.lineTo(0.001, 2.86);
 }), steel);
@@ -379,7 +381,7 @@ const rollers = [-9.3, -3.1, 3.1, 9.3].map((x) => {
   return roller;
 });
 
-// ── 탄생 장면: 슬러리 → 코팅 → 감기 → 캔 → 충전 ──
+// ── 탄생 장면: 슬러리 → 코팅 → 건조 → 압연 → 감기 → 캔 → 전해액 → 뚜껑 → 충전 ──
 const SHEET = 3.8, ROLL = 0.84, TALL = 1.9;
 const maker = new THREE.Group();
 maker.visible = false;
@@ -395,11 +397,62 @@ const beads = Array.from({ length: 9 }, (_, i) => {
   bead.userData.a = (i / 9) * Math.PI * 2 + (i % 2) * 0.3;
   return bead;
 });
-const coating = add(maker, new THREE.BoxGeometry(1, 0.05, TALL), dry);
+const coat = dry.clone(); // 젖은 검은색에서 마른 회색으로 바뀝니다
+coat.emissive.set("#ff5a1c");
+const WET = new THREE.Color("#14191c"), DRY = dry.color.clone(), THICK = 2.8;
+const coating = add(maker, new THREE.BoxGeometry(1, 0.05, TALL), coat);
+const pressed = add(maker, new THREE.BoxGeometry(1, 0.05, TALL), dry);
+// 건조기: 붉게 달아오른 히터와 김
+const heater = new THREE.Group();
+maker.add(heater);
+add(heater, new THREE.BoxGeometry(SHEET + 0.3, 0.2, 1.5), steel, 0, 0.13);
+const hot = new THREE.MeshBasicMaterial({ color: "#ff7a2c" });
+for (let i = 0; i < 7; i++) {
+  const bar = add(heater, new THREE.CapsuleGeometry(0.06, 1.3, 6, 12), hot, (i - 3) * 0.56, -0.03);
+  bar.rotation.x = Math.PI / 2;
+  bar.castShadow = false;
+}
+const mist = soft(64, 64, (ctx) => {
+  const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 32);
+  g.addColorStop(0, "rgba(255,255,255,0.9)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+});
+const steam = Array.from({ length: 10 }, (_, i) => {
+  const puff = new THREE.Sprite(new THREE.SpriteMaterial({ map: mist, color: "#9fb2bb", transparent: true, depthWrite: false }));
+  puff.userData.i = i;
+  maker.add(puff);
+  return puff;
+});
+// 압연 롤
+const PRESS = 0.62, press = new THREE.Group();
+maker.add(press);
+add(press, new THREE.CylinderGeometry(PRESS, PRESS, 2.5, 72), steel).rotation.x = Math.PI / 2;
+add(press, new THREE.CylinderGeometry(0.17, 0.17, 2.9, 40), rubber).rotation.x = Math.PI / 2;
+for (let i = 0; i < 6; i++) {
+  const a = (i / 6) * Math.PI * 2;
+  add(press, new THREE.CylinderGeometry(0.065, 0.065, 2.53, 20), rubber, Math.cos(a) * 0.4, Math.sin(a) * 0.4).rotation.x = Math.PI / 2;
+}
+// 전해액: 노즐, 물줄기, 배 창으로 보이는 수위
+const filler = new THREE.Group();
+filler.visible = false;
+scene.add(filler);
+add(filler, new THREE.CylinderGeometry(0.2, 0.2, 0.5, 40), steel, 0, 0.62);
+add(filler, new THREE.CylinderGeometry(0.2, 0.07, 0.2, 40), steel, 0, 0.27);
+add(filler, new THREE.CylinderGeometry(0.07, 0.07, 0.3, 24), steel, 0, 0.05);
+const fluid = new THREE.MeshPhysicalMaterial({ color: "#35b4f2", roughness: 0.08, clearcoat: 1, emissive: "#1583c4", emissiveIntensity: 0.35 });
+const stream = add(scene, new THREE.CylinderGeometry(0.05, 0.05, 1, 20), fluid);
+const soak = fluid.clone();
+soak.transparent = true;
+soak.depthWrite = false;
+const level = add(body, new THREE.CylinderGeometry(0.95, 0.95, 1, 72), soak);
+stream.castShadow = level.castShadow = stream.visible = level.visible = false;
 const roll = new THREE.Group();
 const core = add(roll, new THREE.CylinderGeometry(1, 1, TALL, 72), [dry, body.userData.spiral, body.userData.spiral]);
 maker.add(roll);
-const STEPS = [[0, "슬러리 한 방울"], [1.05, "전극 코팅"], [2.15, "돌돌 감기"], [4.05, "캔에 넣기"], [5.15, "첫 충전"], [7.6, ""]];
+const STEPS = [[0, "슬러리 한 방울"], [1.05, "전극 코팅"], [2.05, "뜨겁게 건조"], [3.25, "롤로 압연"], [4.7, "돌돌 감기"], [6.6, "캔에 넣기"], [7.65, "전해액 주입"], [9.3, "뚜껑 닫기"], [9.95, "첫 충전"], [12.4, ""]];
+const CAN = 7.05, LIVE = 9.8; // 캔이 내려앉는 때, 팔다리가 나오는 때
+let peek = 0; // 전해액이 차는 동안 배 창을 엽니다
 const caption = document.getElementById("step"), replay = document.getElementById("replay");
 let bornFor = birth ? 0 : 99, bareFrom = 0, chargeFrom = 0;
 const part = (from, to) => Math.min(1, Math.max(0, (bornFor - from) / (to - from)));
@@ -414,7 +467,7 @@ function startBirth() {
 }
 function makeBattery() {
   const t = bornFor;
-  maker.visible = t < 4.5;
+  maker.visible = t < CAN;
   maker.position.x = homeX;
   // 방울이 떨어져 퍼집니다
   const fall = part(0, 0.7), splat = part(0.7, 1.15);
@@ -428,18 +481,62 @@ function makeBattery() {
     bead.scale.setScalar(1 - k * 0.5);
   }
   // 넓게 코팅되고, 오른쪽부터 감깁니다
-  const spread = ease(part(1.05, 1.95)), wind = ease(part(2.15, 3.45));
+  const spread = ease(part(1.05, 1.95)), wind = ease(part(4.7, 6.0));
+  // 건조: 히터가 내려와 말립니다
+  const heat = ease(part(2.0, 2.3)) * (1 - ease(part(2.95, 3.25))), dried = ease(part(2.25, 3.0));
+  heater.visible = heat > 0.001;
+  heater.position.y = 1.15 + (1 - heat) * 5;
+  coat.color.copy(WET).lerp(DRY, dried);
+  coat.roughness = 0.2 + dried * 0.5;
+  coat.emissiveIntensity = heat * 0.28;
+  for (const puff of steam) {
+    const i = puff.userData.i, k = (t * 1.1 + i * 0.37) % 1;
+    puff.visible = heat > 0.5;
+    puff.material.opacity = Math.sin(k * Math.PI) * 0.6 * heat;
+    puff.position.set((((i * 7) % 10) - 4.5) * 0.4, 0.15 + k * 1.9, 0.95);
+    puff.scale.setScalar(0.35 + k * 0.6);
+  }
+  // 압연: 롤이 지나간 자리는 얇아집니다
+  const go = ease(part(3.4, 4.5)), pressX = (go - 0.5) * (SHEET + 1.1), away = Math.max(1 - ease(part(3.1, 3.4)), ease(part(4.5, 4.8)));
+  press.visible = away < 1;
+  press.position.set(pressX, PRESS + 0.05 + away * 6, 0);
+  press.rotation.z = -pressX / PRESS;
   const left = -SHEET / 2, right = SHEET / 2 - SHEET * wind, width = 0.5 + (SHEET - 0.5) * spread;
   coating.visible = spread > 0 && wind < 0.995;
-  if (wind > 0) { coating.scale.x = Math.max(0.01, right - left); coating.position.set((left + right) / 2, 0.03, 0); }
-  else { coating.scale.x = width; coating.position.set(0, 0.03, 0); }
+  if (wind > 0) { pressed.visible = false; coating.scale.set(Math.max(0.01, right - left), 1, 1); coating.position.set((left + right) / 2, 0.03, 0); }
+  else {
+    const cut = t < 3.4 ? -width / 2 : clamp(pressX, -width / 2, width / 2);
+    coating.scale.set(Math.max(0.001, width / 2 - cut), THICK, 1);
+    coating.position.set((cut + width / 2) / 2, 0.025 * THICK, 0);
+    coating.visible = spread > 0 && cut < width / 2;
+    pressed.visible = cut > -width / 2;
+    pressed.scale.x = Math.max(0.001, cut + width / 2);
+    pressed.position.set((cut - width / 2) / 2, 0.03, 0);
+  }
   // 일어서서 제자리로
-  const stand = ease(part(3.5, 4.0)), r = 0.1 + (ROLL - 0.1) * Math.sqrt(wind);
+  const stand = ease(part(6.05, 6.55)), r = 0.1 + (ROLL - 0.1) * Math.sqrt(wind);
   roll.visible = wind > 0;
   core.scale.set(r, 1, r);
   core.rotation.y = wind * 15;
   roll.rotation.x = (Math.PI / 2) * (1 - stand);
   roll.position.set(right * (1 - stand), THREE.MathUtils.lerp(r + 0.03, TALL / 2 + 0.03, stand) + Math.sin(stand * Math.PI) * 0.55, 0);
+  // 전해액: 노즐이 내려와 채우고, 젤리롤에 스며듭니다
+  const near = ease(part(7.6, 8.0)) * (1 - ease(part(8.95, 9.3))), pour = part(8.0, 8.15), stop = part(8.85, 9.0);
+  filler.visible = near > 0;
+  filler.position.set(homeX, 2.68 + (1 - near) * 4, 0);
+  stream.visible = pour > 0 && stop < 1;
+  const streamTop = 2.62 - stop * 0.4, streamEnd = 2.62 - pour * 0.4;
+  stream.scale.y = Math.max(0.01, streamTop - streamEnd);
+  stream.position.set(homeX, (streamTop + streamEnd) / 2, 0);
+  peek = ease(part(7.6, 7.95)) * (1 - ease(part(9.1, 9.4)));
+  const filled = ease(part(8.1, 8.95)), deep = (WINDOW.high - WINDOW.low - 0.02) * filled;
+  level.visible = filled > 0 && peek > 0;
+  level.scale.y = Math.max(0.01, deep);
+  level.position.y = WINDOW.low + 0.01 + deep / 2;
+  soak.opacity = 0.62;
+  // 뚜껑이 떨어져 닫힙니다
+  lid.visible = t > 9.35;
+  lid.position.y = 3.6 * (1 - part(9.35, 9.62) ** 2);
 }
 
 // ── 움직임 ──
@@ -455,7 +552,7 @@ const V = () => new THREE.Vector3();
 const hip = V(), ankle = V(), knee = V(), elbow = V(), want = V();
 
 function setOpen(value) {
-  if (value && bornFor < 5.8) return;
+  if (value && bornFor < LIVE + 0.8) return;
   if (opened === value) return;
   opened = value;
   openedAt = time;
@@ -475,17 +572,17 @@ function animate(dt) {
     const before = bornFor;
     bornFor += dt;
     makeBattery();
-    if (before < 5.15 && bornFor >= 5.15) chargeFrom = time;
-    if (before < 5.8 && bornFor >= 5.8) { waveUntil = time + 2.4; nextAct = time + 10; }
+    if (before < LIVE + 0.15 && bornFor >= LIVE + 0.15) chargeFrom = time;
+    if (before < LIVE + 0.8 && bornFor >= LIVE + 0.8) { waveUntil = time + 2.4; nextAct = time + 10; }
     const text = STEPS.findLast(([at]) => bornFor >= at)[1];
     if (caption.textContent !== text) caption.textContent = text;
-    if (bornFor > 8) bornFor = 99;
+    if (bornFor > LIVE + 3) bornFor = 99;
   }
-  const busy = bornFor < 5.8;
+  const busy = bornFor < LIVE + 0.8;
   if (toggle.disabled !== busy) toggle.disabled = busy;
-  const grow = bornFor < 99 ? clamp(1 + 2.4 * (part(5.0, 5.55) - 1) ** 3 + 1.4 * (part(5.0, 5.55) - 1) ** 2, 0, 1.2) : 1;
-  const awake = bornFor < 99 ? ease(part(5.35, 5.6)) : 1;
-  hero.visible = bornFor > 4.1;
+  const grow = bornFor < 99 ? clamp(1 + 2.4 * (part(LIVE, LIVE + 0.55) - 1) ** 3 + 1.4 * (part(LIVE, LIVE + 0.55) - 1) ** 2, 0, 1.2) : 1;
+  const awake = bornFor < 99 ? ease(part(LIVE + 0.35, LIVE + 0.6)) : 1;
+  hero.visible = bornFor > CAN - 0.4;
   bare.position.x = homeX + DIR * (travel - bareFrom);
   if (bare.position.x < homeX - 16) bare.visible = false;
 
@@ -516,7 +613,7 @@ function animate(dt) {
   for (const roller of rollers) roller.rotation.z = (DIR * travel) / 0.46;
 
   hero.position.x = homeX + (1 - ease(entered)) * 7;
-  hero.position.y = bornFor < 4.5 ? 6.5 * (1 - part(4.1, 4.5) ** 2) : 0;
+  hero.position.y = bornFor < CAN ? 6.5 * (1 - part(CAN - 0.4, CAN) ** 2) : 0;
 
   // 점프: 웅크림 → 뛰기 → 착지
   let air = 0, squash = 0;
@@ -524,8 +621,9 @@ function animate(dt) {
   else if (jump < 0.66) { const t = (jump - 0.16) / 0.5; air = 4 * t * (1 - t) * 0.95; squash = -0.1 * Math.abs(1 - 2 * t); }
   else if (jump < 1.15) { const t = (jump - 0.66) / 0.49; squash = Math.cos(t * 9) * 0.15 * (1 - t); }
 
-  if (bornFor > 4.5 && bornFor < 5.2) { const t = part(4.5, 5.2); squash = Math.cos(t * 10) * 0.2 * (1 - t); }
-  if (bornFor < 99 && bornFor >= 5.2) squash -= Math.sin(part(5.2, 5.6) * Math.PI) * 0.1;
+  if (bornFor > CAN && bornFor < CAN + 0.6) { const t = part(CAN, CAN + 0.6); squash = Math.cos(t * 10) * 0.2 * (1 - t); }
+  if (bornFor > 9.62 && bornFor < LIVE + 0.2) { const t = part(9.62, LIVE + 0.2); squash = Math.sin(t * 9) * 0.13 * (1 - t); }
+  if (bornFor < 99 && bornFor >= LIVE + 0.2) squash -= Math.sin(part(LIVE + 0.2, LIVE + 0.6) * Math.PI) * 0.1;
 
   const beat = Math.abs(Math.sin(phase));
   const breath = Math.sin(time * 2.2) * 0.008 * (still ? 0 : 1);
@@ -563,11 +661,12 @@ function animate(dt) {
 
   // 충전: 한 칸씩 켜지고, 가득 차면 은은하게 반짝입니다
   const fill = (time - chargeFrom) % 7.5;
-  charge.value = bornFor < 5.15 ? 0 : still || opened ? 4 : fill < 3.2 ? fill / 0.8 : fill < 7 ? 4 : 4 * (1 - (fill - 7) / 0.5);
+  charge.value = bornFor < LIVE + 0.15 ? 0 : still || opened ? 4 : fill < 3.2 ? fill / 0.8 : fill < 7 ? 4 : 4 * (1 - (fill - 7) / 0.5);
   glow.value = still ? 1 : 1 + (charge.value >= 4 ? Math.sin(time * 4) * 0.14 : 0) + pose.grin * 0.15;
 
   // 배 열기
-  open.value = pose.show < 0.004 ? 0 : pose.show * WINDOW.angle;
+  const shown = Math.max(pose.show, bornFor < 99 ? peek : 0);
+  open.value = shown < 0.004 ? 0 : shown * WINDOW.angle;
   for (const wall of body.userData.walls) wall.rotation.y = WINDOW.center + wall.userData.sign * open.value - Math.PI / 2;
 
   // 팔
