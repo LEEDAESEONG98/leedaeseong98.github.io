@@ -8,7 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }</script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.min.js">
 </head>
 <body>
   <header class="wrap top">
@@ -23,20 +26,34 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <h1>배터리 공정, 직접 해보며 배웁니다</h1>
-          <p>전극을 만드는 일부터 완성된 셀을 검사하는 일까지, 배터리가 만들어지는 과정을 화면에서 체험하는 교육 프로그램입니다.</p>
+    <section class="first">
+      <canvas id="stage" role="img" aria-label="슬러리에서 시작해 완성된 뒤 전극 위를 걷는 원통형 배터리 캐릭터"></canvas>
+      <div id="step" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1>배터리 공정,<br>직접 해보며<br>배웁니다</h1>
+        <p>전극을 만드는 일부터 완성된 셀을 검사하는 일까지, 배터리가 만들어지는 과정을 화면에서 체험하는 교육 프로그램입니다.</p>
+        <div class="actions">
           <a class="button" href="#program">프로그램 살펴보기</a>
+          <button class="button quiet" id="toggle" type="button" aria-expanded="false" aria-controls="legend" hidden>배터리 속 보기</button>
+          <button class="button quiet" id="replay" type="button" hidden>탄생 장면 다시 보기</button>
         </div>
-        <figure class="photo">
+        <ul id="legend"><li><i class="anode"></i>음극</li><li><i class="separator"></i>분리막</li><li><i class="cathode"></i>양극</li></ul>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="wrap">
+        <div class="intro">
+          <div>
+            <h2>배터리가 만들어지는 순서</h2>
+            <p>리튬이온 배터리 제조는 크게 세 단계로 나뉩니다. 세부 순서와 방식은 셀 형태와 제조사에 따라 다릅니다.</p>
+          </div>
+          <figure class="photo">
           <img src="images/slurry.jpg" width="480" height="402" alt="보라색 실험용 장갑을 낀 손이 검은 슬러리가 담긴 흰 용기를 들고 있는 모습">
           <figcaption>믹싱을 마친 전극 슬러리</figcaption>
         </figure>
-      </div>
-
-      <div class="coater">
+        </div>
+        <div class="coater">
         <svg viewBox="0 0 1200 300" role="img" aria-label="구리 포일에 슬러리를 코팅하고 건조한 뒤 눌러서 감는 전극 공정 그림">
           <!-- 포일과 코팅층 -->
           <path d="M130 110 H1070" stroke="#d08a5c" stroke-width="6"/>
@@ -47,7 +64,7 @@
           <g class="spin">
             <circle cx="130" cy="180" r="70" fill="#d08a5c"/>
             <circle cx="130" cy="180" r="50" fill="none" stroke="#a4522a" stroke-width="2"/>
-            <circle cx="130" cy="180" r="24" fill="#edf0ef"/>
+            <circle cx="130" cy="180" r="24" fill="#ffffff"/>
             <path d="M130 156 V204 M106 180 H154" stroke="#a4522a" stroke-width="4"/>
           </g>
 
@@ -68,7 +85,7 @@
           <g class="spin">
             <circle cx="1070" cy="180" r="76" fill="#20262a"/>
             <circle cx="1070" cy="180" r="52" fill="none" stroke="#d08a5c" stroke-width="2"/>
-            <circle cx="1070" cy="180" r="24" fill="#edf0ef"/>
+            <circle cx="1070" cy="180" r="24" fill="#ffffff"/>
             <path d="M1070 156 V204 M1046 180 H1094" stroke="#20262a" stroke-width="4"/>
           </g>
 
@@ -81,12 +98,6 @@
           </g>
         </svg>
       </div>
-    </section>
-
-    <section class="process">
-      <div class="wrap">
-        <h2>배터리가 만들어지는 순서</h2>
-        <p>리튬이온 배터리 제조는 크게 세 단계로 나뉩니다. 세부 순서와 방식은 셀 형태와 제조사에 따라 다릅니다.</p>
 
         <div class="phase">
           <h3>1. 전극 공정</h3>
@@ -206,6 +217,10 @@
         document.getElementById("folio-closed").hidden = status.portfolio === true;
       })
       .catch(() => {});
+  </script>
+  <script type="module">
+    // 3D를 쓸 수 없는 기기에서는 캐릭터 자리를 비우고 글만 보여줍니다
+    import("./character.js?v=1").catch(() => document.querySelector(".first").classList.add("plain"));
   </script>
 </body>
 </html>
