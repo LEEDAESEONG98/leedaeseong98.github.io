@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="home.css?v=1">
+  <link rel="stylesheet" href="home.css?v=2">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }</script>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js">
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.min.js">
@@ -285,6 +285,49 @@
   <script type="module">
     // 3D를 쓸 수 없는 기기에서는 캐릭터 자리를 비우고 글만 보여줍니다
     import("./character.js?v=3").catch(() => document.querySelector(".first").classList.add("plain", "lit"));
+  </script>
+  <!-- 연락하기 버튼과 누르면 뜨는 연락처 창 -->
+  <a class="ask" id="ask" href="#contact">연락하기</a>
+  <dialog class="card" id="card" aria-labelledby="card-title">
+    <form method="dialog"><button class="shut" aria-label="닫기">×</button></form>
+    <h2 id="card-title">연락처</h2>
+    <p>시연이나 협업, 편하게 연락 주세요.</p>
+    <div class="line">
+      <span>전화</span>
+      <a href="tel:+821075452910">010-7545-2910</a>
+      <button type="button" data-copy="010-7545-2910" aria-label="전화번호 복사">복사</button>
+    </div>
+    <div class="line">
+      <span>이메일</span>
+      <a href="mailto:dleotjd9896@gmail.com">dleotjd9896@gmail.com</a>
+      <button type="button" data-copy="dleotjd9896@gmail.com" aria-label="이메일 주소 복사">복사</button>
+    </div>
+    <p class="done" role="status"></p>
+  </dialog>
+  <script>
+    (() => {
+      const ask = document.getElementById("ask"), card = document.getElementById("card"), done = card.querySelector(".done");
+      if (!card.showModal) return; // 오래된 브라우저에서는 아래 연락처 배너로 이동합니다
+      ask.setAttribute("role", "button");
+      ask.setAttribute("aria-haspopup", "dialog");
+      const open = (e) => { e.preventDefault(); done.textContent = ""; card.showModal(); };
+      ask.addEventListener("click", open);
+      ask.addEventListener("keydown", (e) => { if (e.key === " ") open(e); });
+      card.addEventListener("click", async (e) => {
+        if (e.target === card) return card.close(); // 창 바깥을 누르면 닫힙니다
+        const text = e.target.dataset.copy;
+        if (!text) return;
+        try { await navigator.clipboard.writeText(text); done.textContent = "복사했습니다: " + text; }
+        catch { done.textContent = "복사하지 못했습니다. 글자를 길게 눌러 복사해 주세요."; }
+      });
+      // 맨 아래 연락처 배너가 보일 때, 휴대폰에서는 첫 화면의 글을 가릴 때도 버튼을 숨깁니다
+      const first = document.querySelector(".first"), contact = document.getElementById("contact"), phone = matchMedia("(max-width: 820px)");
+      const place = () => ask.classList.toggle("away",
+        contact.getBoundingClientRect().top < innerHeight - 60 || (phone.matches && first.getBoundingClientRect().bottom > innerHeight * .6));
+      addEventListener("scroll", place, { passive: true });
+      addEventListener("resize", place);
+      place();
+    })();
   </script>
 </body>
 </html>

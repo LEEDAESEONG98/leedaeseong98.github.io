@@ -157,3 +157,26 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   .first, .lit .light, .copy p, .panels a, .panels img, #legend { transition: none; }
 }
+
+/* 연락하기 버튼과 연락처 창 */
+.ask { position: fixed; z-index: 5; right: clamp(16px, 2.5vw, 36px); bottom: clamp(16px, 2.5vw, 32px); padding: 14px 24px; border: 2px solid #fff; border-radius: 6px; background: var(--ink); color: #fff; font-size: 1.05rem; font-weight: 700; line-height: 1.4; text-decoration: none; transition: opacity .25s, visibility .25s; }
+.ask:hover { background: var(--copper); }
+.ask:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.ask.away { opacity: 0; visibility: hidden; }
+.card { width: min(500px, calc(100vw - 32px)); padding: 32px; border: 0; border-radius: 8px; background: #fff; color: var(--ink); }
+.card::backdrop { background: rgb(12 20 26 / .62); }
+.card[open] { animation: card-in .25s ease-out; }
+@keyframes card-in { from { opacity: 0; transform: translateY(16px); } }
+.card h2 { margin: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -0.03em; }
+.card p { margin: 8px 0 20px; color: #3c505c; }
+.card .line { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.card .line span { grid-column: 1 / -1; font-size: .92rem; color: #3c505c; }
+.card .line a { min-width: 0; font-size: clamp(1.05rem, 4.6vw, 1.4rem); font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; text-decoration: none; }
+.card .line a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.card button { border: 0; border-radius: 4px; font: inherit; color: inherit; cursor: pointer; }
+.card .line button { min-height: 44px; padding: 8px 16px; background: var(--tone); font-weight: 600; white-space: nowrap; }
+.card .line button:hover { background: var(--ink); color: #fff; }
+.card .shut { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; background: none; font-size: 1.9rem; line-height: 1; }
+.card .shut:hover { background: var(--paper); }
+.card .done { min-height: 1.7em; margin: 12px 0 0; font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .card[open] { animation: none; } .ask { transition: none; } }
