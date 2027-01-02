@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>배터리 공정 교육</title>
+  <script>
+    // 예전 주소(#program 등)로 들어오면 나눠진 새 페이지로 보냅니다
+    { const moved = { "#program": "program.html", "#lab": "program.html#lab", "#coin": "coin-cell.html", "#video": "video.html", "#portfolio": "portfolio.html" }[location.hash]; if (moved) location.replace(moved); }
+  </script>
   <meta name="description" content="배터리 제조 공정을 직접 체험하며 배우는 교육 프로그램">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="home.css?v=3">
+  <link rel="stylesheet" href="home.css?v=4">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }</script>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js">
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.min.js">
@@ -19,14 +23,14 @@
     <section class="first">
       <div class="light" aria-hidden="true"></div>
       <header>
-        <!-- 사이트 이름을 정하면 여기와 아래 footer, title을 바꾸세요 -->
-        <a class="brand" href="index.html">배터리 공정 교육</a>
+        <a class="brand" href="index.html">메인</a>
         <nav>
-          <a href="#program">교육 프로그램</a>
-          <a href="#lab">실습실</a>
-          <a href="#coin">전극 만들기</a>
-          <a href="#video">영상</a>
-          <a href="#portfolio">포트폴리오</a>
+          <a href="program.html">교육 프로그램</a>
+          <a href="process.html">공정 순서</a>
+          <a href="program.html#lab">실습실</a>
+          <a href="coin-cell.html">코인셀 제작 과정<small>준비 중</small></a>
+          <a href="video.html">영상</a>
+          <a href="portfolio.html">포트폴리오</a>
           <a href="#contact">연락처</a>
         </nav>
       </header>
@@ -36,7 +40,7 @@
         <h1>배터리 공정,<br>직접 해보며<br>배웁니다</h1>
         <p>전극을 만드는 일부터 완성된 셀을 검사하는 일까지, 배터리가 만들어지는 과정을 화면에서 체험하는 교육 프로그램입니다.</p>
         <div class="actions">
-          <a class="button" href="#program">프로그램 살펴보기</a>
+          <a class="button" href="program.html">프로그램 살펴보기</a>
           <button class="button quiet" id="toggle" type="button" aria-expanded="false" aria-controls="legend" hidden>배터리 속 보기</button>
           <button class="button quiet" id="replay" type="button" hidden>처음부터 다시 보기</button>
         </div>
@@ -45,206 +49,22 @@
     </section>
 
     <section class="panels" aria-label="둘러보기">
-      <a class="to-program" href="#program">
+      <a class="to-program" href="program.html">
         <img src="images/panel-program.jpg" width="688" height="655" alt="전극 롤을 누르는 압연 설비의 3D 화면">
         <span><strong>교육 프로그램</strong><em>배터리 공장을 3D로 둘러봅니다</em></span>
       </a>
-      <a href="#coin">
+      <a href="coin-cell.html">
         <img src="images/panel-coin.jpg" width="720" height="675" alt="장갑 낀 손으로 포일에 슬러리를 올리는 모습">
-        <span><strong>전극 만들기</strong><em>실험실에서 직접 만든 과정입니다</em></span>
+        <span><strong>코인셀 제작 과정</strong><em>준비 중입니다</em></span>
       </a>
-      <a href="#video">
+      <a href="video.html">
         <img src="images/panel-video.jpg" width="508" height="710" alt="전극 롤이 이어지는 배터리 공장 영상 장면">
         <span><strong>영상</strong><em>전체 공정을 21분에 담았습니다</em></span>
       </a>
-      <a class="to-portfolio" href="#portfolio">
+      <a class="to-portfolio" href="portfolio.html">
         <img src="images/panel-portfolio.jpg" width="760" height="900" alt="무대에서 아이디어를 발표하는 모습">
         <span><strong>포트폴리오</strong><em>프로젝트와 연구, 수상 기록입니다</em></span>
       </a>
-    </section>
-    <section class="process">
-      <div class="wrap">
-        <div class="intro">
-          <div>
-            <h2>배터리가 만들어지는 순서</h2>
-            <p>리튬이온 배터리 제조는 크게 세 단계로 나뉩니다. 세부 순서와 방식은 셀 형태와 제조사에 따라 다릅니다.</p>
-          </div>
-        </div>
-        <div class="coater">
-        <svg viewBox="0 0 1200 300" role="img" aria-label="구리 포일에 슬러리를 코팅하고 건조한 뒤 눌러서 감는 전극 공정 그림">
-          <!-- 포일과 코팅층 -->
-          <path d="M130 110 H1070" stroke="#d08a5c" stroke-width="6"/>
-          <path d="M350 101 H790" stroke="#20262a" stroke-width="13"/>
-          <path d="M790 104 H1070" stroke="#20262a" stroke-width="7"/>
-
-          <!-- 풀림 롤 -->
-          <g class="spin">
-            <circle cx="130" cy="180" r="70" fill="#d08a5c"/>
-            <circle cx="130" cy="180" r="50" fill="none" stroke="#a4522a" stroke-width="2"/>
-            <circle cx="130" cy="180" r="24" fill="#ffffff"/>
-            <path d="M130 156 V204 M106 180 H154" stroke="#a4522a" stroke-width="4"/>
-          </g>
-
-          <!-- 코팅 다이 -->
-          <path d="M310 20 H390 V60 L356 94 H344 L310 60 Z" fill="#87939a"/>
-          <circle cx="350" cy="142" r="28" fill="#c5cdd0"/>
-
-          <!-- 건조로 -->
-          <rect x="460" y="48" width="240" height="38" rx="4" fill="#c5cdd0"/>
-          <rect x="460" y="130" width="240" height="38" rx="4" fill="#c5cdd0"/>
-          <path d="M490 60 V74 M530 60 V74 M570 60 V74 M610 60 V74 M650 60 V74 M490 142 V156 M530 142 V156 M570 142 V156 M610 142 V156 M650 142 V156" stroke="#a4522a" stroke-width="4"/>
-
-          <!-- 압연 롤 -->
-          <g class="spin back"><circle cx="790" cy="62" r="38" fill="#87939a"/><path d="M790 34 V90" stroke="#edf0ef" stroke-width="4"/></g>
-          <g class="spin"><circle cx="790" cy="152" r="38" fill="#87939a"/><path d="M790 124 V180" stroke="#edf0ef" stroke-width="4"/></g>
-
-          <!-- 감김 롤 -->
-          <g class="spin">
-            <circle cx="1070" cy="180" r="76" fill="#20262a"/>
-            <circle cx="1070" cy="180" r="52" fill="none" stroke="#d08a5c" stroke-width="2"/>
-            <circle cx="1070" cy="180" r="24" fill="#ffffff"/>
-            <path d="M1070 156 V204 M1046 180 H1094" stroke="#20262a" stroke-width="4"/>
-          </g>
-
-          <g text-anchor="middle">
-            <text x="130" y="282">구리 포일</text>
-            <text x="350" y="282">코팅</text>
-            <text x="580" y="282">건조</text>
-            <text x="790" y="282">압연</text>
-            <text x="1070" y="282">전극 롤</text>
-          </g>
-        </svg>
-      </div>
-
-        <div class="phase">
-          <h3>1. 전극 공정</h3>
-          <ol>
-            <li><strong>믹싱</strong>활물질, 도전재, 바인더를 섞어 슬러리를 만듭니다.</li>
-            <li><strong>코팅과 건조</strong>금속 포일에 슬러리를 고르게 바르고 말립니다.</li>
-            <li><strong>압연과 절단</strong>전극을 눌러 밀도를 높이고 필요한 폭으로 자릅니다.</li>
-          </ol>
-        </div>
-        <div class="phase">
-          <h3>2. 조립 공정</h3>
-          <ol>
-            <li><strong>적층 또는 권취</strong>양극, 분리막, 음극을 쌓거나 말아 줍니다.</li>
-            <li><strong>탭 용접과 포장</strong>전류가 흐를 단자를 잇고 케이스에 넣습니다.</li>
-            <li><strong>전해액 주입</strong>이온이 이동할 수 있도록 전해액을 채웁니다.</li>
-          </ol>
-        </div>
-        <div class="phase">
-          <h3>3. 활성화 공정</h3>
-          <ol>
-            <li><strong>화성</strong>첫 충전으로 음극 표면에 보호막을 형성합니다.</li>
-            <li><strong>에이징</strong>일정 기간 보관하며 셀을 안정시킵니다.</li>
-            <li><strong>검사</strong>용량, 저항, 전압 등을 확인해 불량을 골라냅니다.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="program">
-      <div class="wrap">
-        <h2>배터리 공정 교육 프로그램</h2>
-        <p>양극재 원료를 만드는 공장부터 원통형 배터리 제조 라인까지 3D로 둘러보는 교육 프로그램입니다. 설비 안을 들여다보고, 공정 조건을 바꾸면 결과가 어떻게 달라지는지 확인할 수 있습니다.</p>
-        <div class="shots">
-          <figure>
-            <a href="images/program-map.jpg?v=2"><img src="images/program-map.jpg?v=2" width="1238" height="774" loading="lazy" alt="여섯 단계 이차전지 공정을 배치한 3D 지도 화면"></a>
-            <figcaption><strong>전체 공정 지도</strong>여섯 단계의 흐름을 한눈에 보고, 완성된 세 공장으로 들어갑니다.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/program-cathode.jpg?v=2"><img src="images/program-cathode.jpg?v=2" width="1248" height="780" loading="lazy" alt="사일로와 소성로가 늘어선 양극입자 합성 공장의 3D 전경"></a>
-            <figcaption><strong>양극입자 합성 공장</strong>전구체와 리튬을 섞고 구워 양극재를 만드는 20개 구역입니다.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/program-lab-mixing.jpg"><img src="images/program-lab-mixing.jpg" width="1600" height="1000" loading="lazy" alt="믹서 안쪽과 슬러리 확대 모습, 혼합 조건을 바꾸는 막대가 나오는 화면"></a>
-            <figcaption><strong>레시피 실험: 믹싱</strong>섞는 시간과 회전수를 바꾸며 슬러리가 고르게 섞이는지 봅니다.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/program-lab-drying.jpg"><img src="images/program-lab-drying.jpg" width="1600" height="1000" loading="lazy" alt="표준 조건과 155도 건조 조건의 전극을 위아래로 비교하는 화면"></a>
-            <figcaption><strong>레시피 실험: 코팅과 건조</strong>너무 뜨겁게 말리면 전극이 갈라지는 모습을 표준 조건과 비교합니다.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/program-pressing.jpg?v=2"><img src="images/program-pressing.jpg?v=2" width="1248" height="780" loading="lazy" alt="압연 설비의 3D 모습과 두께, 밀도 수치가 나오는 화면"></a>
-            <figcaption><strong>배터리 제조 라인: 압연</strong>믹싱부터 출하까지 15개 공정을 설비 가까이에서 봅니다.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/program-lab-filling.jpg"><img src="images/program-lab-filling.jpg" width="1600" height="1000" loading="lazy" alt="원통형 셀의 단면에 전해액을 주입하는 화면"></a>
-            <figcaption><strong>레시피 실험: 전해액 주입</strong>셀 단면으로 전해액이 들어가는 과정을 보고 주입량을 조절합니다.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/program-lab-formation.jpg"><img src="images/program-lab-formation.jpg" width="1600" height="1000" loading="lazy" alt="흑연 층 사이로 리튬이 들어가는 모습과 충전 전압 곡선이 나오는 화면"></a>
-            <figcaption><strong>레시피 실험: 첫 충전</strong>흑연 층에 리튬이 들어가고 보호막이 생기는 모습을 전압 곡선과 함께 봅니다.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/program-pfd.jpg"><img src="images/program-pfd.jpg" width="1600" height="1000" loading="lazy" alt="공침 반응기부터 건조기까지 배관으로 이어진 전구체 합성 공정 흐름도"></a>
-            <figcaption><strong>공정 흐름도(PFD)</strong>설비와 배관의 연결, 물질의 흐름을 도면으로 확인합니다.</figcaption>
-          </figure>
-        </div>
-        <p>화면의 수치는 교육용 예시이며 실제 생산 데이터가 아닙니다.</p>
-        <!-- 관리 화면에서 '공개'로 바꿨을 때만 보입니다 -->
-        <a class="button" id="try-program" href="https://battery-edu.dleotjd9896.workers.dev/" hidden>프로그램 체험하기</a>
-        <a class="button" href="#contact">시연 문의하기</a>
-      </div>
-    </section>
-
-    <section class="block lab" id="lab">
-      <div class="wrap">
-        <h2>XRD · 라만 실습실</h2>
-        <p>X선 회절분석기와 라만 분광기를 3D로 살펴보고, 시료와 조건을 골라 가상으로 측정해 보는 시뮬레이터입니다. PC 화면에서 가장 편합니다.</p>
-        <div class="shots">
-          <figure>
-            <a href="images/lab-xrd.jpg"><img src="images/lab-xrd.jpg" width="1600" height="1000" loading="lazy" alt="X선 회절분석기 3D 모델과 NCM811 회절 그래프가 나오는 화면"></a>
-            <figcaption><strong>XRD 회절분석기</strong>양극재와 흑연 등 시료를 바꿔 가며 회절 피크를 비교합니다.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/lab-raman.jpg"><img src="images/lab-raman.jpg" width="1600" height="1000" loading="lazy" alt="라만 분광기 3D 모델과 흑연 스펙트럼이 나오는 화면"></a>
-            <figcaption><strong>라만 분광기</strong>초점과 레이저 출력을 맞추고 스펙트럼을 측정합니다.</figcaption>
-          </figure>
-        </div>
-        <!-- 관리 화면에서 '공개'일 때만 보입니다 -->
-        <a class="button" id="try-lab" href="https://battery-edu.dleotjd9896.workers.dev/xrd-raman" hidden>실습실 체험하기</a>
-        <!-- 비공개일 때는 체험 버튼 대신 이 버튼이 보입니다 -->
-        <a class="button" id="ask-lab" href="#contact">시연 문의하기</a>
-      </div>
-    </section>
-
-    <section class="block lab" id="coin">
-      <div class="wrap">
-        <h2>코인셀 양극 만들기</h2>
-        <p>실험실에서 NCM811 슬러리를 만들고 알루미늄 포일에 발라 말리기까지, 직접 진행한 과정을 사진과 함께 정리했습니다.</p>
-        <div class="shots">
-          <figure>
-            <a href="coin-cell.html"><img src="images/coin-drop.jpg" width="900" height="675" loading="lazy" alt="스포이드로 알루미늄 포일 끝에 슬러리를 떨어뜨리는 모습"></a>
-            <figcaption><strong>슬러리 올리기</strong>코팅을 시작할 자리에 슬러리를 일자로 떨어뜨립니다.</figcaption>
-          </figure>
-          <figure>
-            <a href="coin-cell.html"><img src="images/coin-coat.jpg" width="801" height="601" loading="lazy" alt="알루미늄 포일 위에 고르게 발린 검은 양극 슬러리"></a>
-            <figcaption><strong>고르게 바르기</strong>닥터 블레이드를 일정한 속도로 밀어 얇고 고르게 폅니다.</figcaption>
-          </figure>
-        </div>
-        <a class="button" href="coin-cell.html">전체 과정 보기</a>
-      </div>
-    </section>
-    <section class="block lab" id="video">
-      <div class="wrap">
-        <h2>유튜브 채널 미작성</h2>
-        <p>배터리, 반도체, 태양전지가 만들어지는 과정을 영상으로 설명하는 채널입니다. 가루가 배터리가 되기까지의 전체 공정을 21분에 담았습니다.</p>
-        <iframe src="https://www.youtube-nocookie.com/embed/vQGfHqURhWA" title="배터리 하나 만드는 데 3주? 가루 한 줌이 배터리가 되기까지" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display: block; width: 100%; max-width: 860px; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: #14181b; margin-bottom: 28px"></iframe>
-        <a class="button" href="https://www.youtube.com/@%EB%AF%B8%EC%9E%91%EC%84%B1-h7j" target="_blank" rel="noopener">채널 보러 가기</a>
-      </div>
-    </section>
-    <section class="block white" id="portfolio">
-      <div class="wrap">
-        <h2>포트폴리오</h2>
-        <dl class="folio">
-          <div><dt>프로젝트</dt><dd><a href="#program">배터리 공정 교육 프로그램</a><br><a href="#lab">XRD · 라만 실습실</a></dd></div>
-        </dl>
-        <!-- 관리 화면에서 '공개'일 때는 보기 버튼, 비공개일 때는 문의 버튼이 보입니다 -->
-        <p class="soon" style="margin-bottom: 20px"><span id="folio-closed">포트폴리오는 지금 비공개이며, 필요하시면 문의해 주세요.</span></p>
-        <a class="button" id="try-portfolio" href="https://battery-edu.dleotjd9896.workers.dev/portfolio" hidden>프로필 · 포트폴리오 보기</a>
-        <a class="button" id="ask-portfolio" href="#contact">문의하기</a>
-      </div>
     </section>
 
     <section class="reach" id="contact">
@@ -256,7 +76,6 @@
         <address>
           <a href="tel:+821075452910"><span>전화</span><b>010-7545-2910</b></a>
           <a href="mailto:dleotjd9896@gmail.com"><span>이메일</span><b>dleotjd9896@gmail.com</b></a>
-          <a href="https://github.com/LEEDAESEONG98"><span>GitHub</span><b>LEEDAESEONG98</b></a>
         </address>
       </div>
     </section>
@@ -269,64 +88,10 @@
     </div>
   </footer>
 
-  <script>
-    fetch("https://battery-edu.dleotjd9896.workers.dev/status")
-      .then((response) => response.json())
-      .then((status) => {
-        document.getElementById("try-program").hidden = status.program !== true;
-        document.getElementById("try-lab").hidden = status.lab !== true;
-        document.getElementById("ask-lab").hidden = status.lab === true;
-        document.getElementById("try-portfolio").hidden = status.portfolio !== true;
-        document.getElementById("ask-portfolio").hidden = status.portfolio === true;
-        document.getElementById("folio-closed").hidden = status.portfolio === true;
-      })
-      .catch(() => {});
-  </script>
   <script type="module">
     // 3D를 쓸 수 없는 기기에서는 캐릭터 자리를 비우고 글만 보여줍니다
     import("./character.js?v=3").catch(() => document.querySelector(".first").classList.add("plain", "lit"));
   </script>
-  <!-- 문의하기 버튼과 누르면 뜨는 연락처 창 -->
-  <a class="ask" id="ask" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.3 0 .7-.2 1z"/></svg>문의하기</a>
-  <dialog class="card" id="card" aria-labelledby="card-title">
-    <form method="dialog"><button class="shut" aria-label="닫기">×</button></form>
-    <h2 id="card-title">문의하기</h2>
-    <p>시연이나 협업, 편하게 연락 주세요.</p>
-    <div class="line">
-      <span>전화</span>
-      <a href="tel:+821075452910">010-7545-2910</a>
-      <button type="button" data-copy="010-7545-2910" aria-label="전화번호 복사">복사</button>
-    </div>
-    <div class="line">
-      <span>이메일</span>
-      <a href="mailto:dleotjd9896@gmail.com">dleotjd9896@gmail.com</a>
-      <button type="button" data-copy="dleotjd9896@gmail.com" aria-label="이메일 주소 복사">복사</button>
-    </div>
-    <p class="done" role="status"></p>
-  </dialog>
-  <script>
-    (() => {
-      const ask = document.getElementById("ask"), card = document.getElementById("card"), done = card.querySelector(".done");
-      if (!card.showModal) return; // 오래된 브라우저에서는 아래 연락처 배너로 이동합니다
-      ask.setAttribute("role", "button");
-      ask.setAttribute("aria-haspopup", "dialog");
-      const open = (e) => { e.preventDefault(); done.textContent = ""; card.showModal(); };
-      ask.addEventListener("click", open);
-      ask.addEventListener("keydown", (e) => { if (e.key === " ") open(e); });
-      card.addEventListener("click", async (e) => {
-        if (e.target === card) return card.close(); // 창 바깥을 누르면 닫힙니다
-        const text = e.target.dataset.copy;
-        if (!text) return;
-        try { await navigator.clipboard.writeText(text); done.textContent = "복사했습니다: " + text; }
-        catch { done.textContent = "복사하지 못했습니다. 글자를 길게 눌러 복사해 주세요."; }
-      });
-      // 맨 아래 연락처 배너가 보일 때는 버튼을 숨깁니다
-      const contact = document.getElementById("contact");
-      const place = () => ask.classList.toggle("away", contact.getBoundingClientRect().top < innerHeight - 90);
-      addEventListener("scroll", place, { passive: true });
-      addEventListener("resize", place);
-      place();
-    })();
-  </script>
+  <script src="contact.js?v=1"></script>
 </body>
 </html>

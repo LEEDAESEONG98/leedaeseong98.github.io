@@ -3,67 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>코인셀 양극 만들기 | 배터리 공정 교육</title>
-  <meta name="description" content="NCM811 슬러리를 만들어 알루미늄 포일에 바르고 말리기까지, 실험실에서 코인셀용 양극을 만드는 과정">
+  <title>코인셀 제작 과정 | 배터리 공정 교육</title>
+  <meta name="description" content="코인셀 제작 과정을 준비하고 있습니다">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="home.css?v=4">
 </head>
-<body>
-  <header class="wrap top">
-    <a class="brand" href="index.html">배터리 공정 교육</a>
-    <nav>
-      <a href="index.html#program">교육 프로그램</a>
-      <a href="index.html#lab">실습실</a>
-      <a href="index.html#coin">전극 만들기</a>
-      <a href="index.html#video">영상</a>
-      <a href="index.html#portfolio">포트폴리오</a>
-      <a href="index.html#contact">연락처</a>
-    </nav>
-  </header>
+<body class="sub">
+  <div class="sky">
+    <header class="wrap top">
+      <a class="brand" href="index.html">메인</a>
+      <nav>
+        <a href="program.html">교육 프로그램</a>
+        <a href="process.html">공정 순서</a>
+        <a href="program.html#lab">실습실</a>
+        <a href="coin-cell.html" aria-current="page">코인셀 제작 과정<small>준비 중</small></a>
+        <a href="video.html">영상</a>
+        <a href="portfolio.html">포트폴리오</a>
+        <a href="index.html#contact">연락처</a>
+      </nav>
+    </header>
+    <div class="wrap lead">
+      <h1>코인셀<br>제작 과정</h1>
+      <p>실험실에서 코인셀을 만드는 과정을 정리하고 있습니다.</p>
+    </div>
+  </div>
 
   <main>
-    <section class="block guide">
-      <div class="wrap">
-        <h1>코인셀 양극 만들기</h1>
-        <p>양극재 NCM811로 슬러리를 만들고, 알루미늄 포일에 얇게 발라 말리는 과정입니다. 실험실에서 손으로 직접 만든 순서대로 정리했습니다.</p>
-
-        <ol class="shots steps">
-          <li><figure>
-            <img src="images/coin-binder.jpg" width="900" height="675" alt="저울 위 용기에 스포이드로 용액을 넣는 모습">
-            <figcaption><strong>1. 바인더 용액 넣기</strong>섞어 둔 NCM811과 카본 블랙 분말을 용기에 담고, PVDF를 NMP에 녹인 용액을 넣습니다. 많이 들어가면 덜어낼 수 있게 한쪽으로 넣습니다.</figcaption>
-          </figure></li>
-          <li><figure>
-            <img src="images/coin-mixer.jpg" width="900" height="675" loading="lazy" alt="보라색 장갑을 낀 손으로 믹서를 작동하는 모습">
-            <figcaption><strong>2. 믹서로 섞기</strong>용기와 캡의 무게에 맞춰 균형추를 조절합니다. 10초 정도씩 돌리고, 되직하면 NMP를 조금씩 더합니다.</figcaption>
-          </figure></li>
-          <li><figure>
-            <img src="images/slurry.jpg" width="480" height="402" loading="lazy" alt="완성된 검은 슬러리가 담긴 흰 용기">
-            <figcaption><strong>3. 점도 확인</strong>용기를 기울였을 때 벽을 따라 잘 흐르면 1분 더 섞습니다. 바로 쓰지 않을 때는 파라필름으로 막아 둡니다.</figcaption>
-          </figure></li>
-          <li><figure>
-            <img src="images/coin-foil.jpg" width="900" height="675" loading="lazy" alt="유리판 위의 알루미늄 포일을 닦아 붙이는 모습">
-            <figcaption><strong>4. 포일 붙이기</strong>유리판에 휘발성 용매를 뿌리고 알루미늄 포일을 올립니다. 들뜬 곳이 없도록 밀어서 붙입니다.</figcaption>
-          </figure></li>
-          <li><figure>
-            <img src="images/coin-drop.jpg" width="900" height="675" loading="lazy" alt="스포이드로 포일 끝에 슬러리를 떨어뜨리는 모습">
-            <figcaption><strong>5. 슬러리 올리기</strong>코팅을 시작할 자리에 스포이드로 슬러리를 일자로 떨어뜨립니다.</figcaption>
-          </figure></li>
-          <li><figure>
-            <img src="images/coin-coat.jpg" width="801" height="601" loading="lazy" alt="알루미늄 포일 위에 고르게 발린 검은 양극 슬러리">
-            <figcaption><strong>6. 바르고 말리기</strong>닥터 블레이드를 일정한 속도로 밀어 슬러리를 고르게 폅니다. 다 바른 포일은 80℃ 오븐에서 말립니다.</figcaption>
-          </figure></li>
-        </ol>
-
-        <p class="soon">배합량과 용매의 종류, 건조 조건은 실험 목적과 장비에 따라 달라집니다. NMP는 몸에 해로운 용매이므로 후드 안에서 장갑과 보안경을 쓰고, 기관의 안전 수칙에 따라 다룹니다.</p>
-        <a class="button" href="index.html#coin">홈으로 돌아가기</a>
+    <section class="block white">
+      <div class="wrap pair">
+        <img src="images/panel-coin.jpg" width="720" height="675" alt="장갑 낀 손으로 포일에 슬러리를 올리는 모습">
+        <div>
+          <h2>준비 중입니다</h2>
+          <p>완성되면 이 페이지에서 보실 수 있습니다.</p>
+          <a class="button" href="program.html">교육 프로그램 보기</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap foot"><span>배터리 공정 교육</span></div>
+    <div class="wrap foot"><a href="index.html">첫 화면으로</a></div>
   </footer>
+
+  <script src="contact.js?v=1"></script>
 </body>
 </html>

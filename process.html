@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>배터리가 만들어지는 순서 | 배터리 공정 교육</title>
+  <meta name="description" content="리튬이온 배터리의 전극, 조립, 활성화 공정을 순서대로 정리했습니다">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="home.css?v=4">
+</head>
+<body class="sub">
+  <div class="sky">
+    <header class="wrap top">
+      <a class="brand" href="index.html">메인</a>
+      <nav>
+        <a href="program.html">교육 프로그램</a>
+        <a href="process.html" aria-current="page">공정 순서</a>
+        <a href="program.html#lab">실습실</a>
+        <a href="coin-cell.html">코인셀 제작 과정<small>준비 중</small></a>
+        <a href="video.html">영상</a>
+        <a href="portfolio.html">포트폴리오</a>
+        <a href="index.html#contact">연락처</a>
+      </nav>
+    </header>
+    <div class="wrap lead">
+      <h1>배터리가<br>만들어지는 순서</h1>
+      <p>리튬이온 배터리 제조는 크게 세 단계로 나뉩니다. 세부 순서와 방식은 셀 형태와 제조사에 따라 다릅니다.</p>
+    </div>
+  </div>
+
+  <main>
+    <section class="process">
+      <div class="wrap">
+        <div class="coater">
+        <svg viewBox="0 0 1200 300" role="img" aria-label="구리 포일에 슬러리를 코팅하고 건조한 뒤 눌러서 감는 전극 공정 그림">
+          <!-- 포일과 코팅층 -->
+          <path d="M130 110 H1070" stroke="#d08a5c" stroke-width="6"/>
+          <path d="M350 101 H790" stroke="#20262a" stroke-width="13"/>
+          <path d="M790 104 H1070" stroke="#20262a" stroke-width="7"/>
+
+          <!-- 풀림 롤 -->
+          <g class="spin">
+            <circle cx="130" cy="180" r="70" fill="#d08a5c"/>
+            <circle cx="130" cy="180" r="50" fill="none" stroke="#a4522a" stroke-width="2"/>
+            <circle cx="130" cy="180" r="24" fill="#ffffff"/>
+            <path d="M130 156 V204 M106 180 H154" stroke="#a4522a" stroke-width="4"/>
+          </g>
+
+          <!-- 코팅 다이 -->
+          <path d="M310 20 H390 V60 L356 94 H344 L310 60 Z" fill="#87939a"/>
+          <circle cx="350" cy="142" r="28" fill="#c5cdd0"/>
+
+          <!-- 건조로 -->
+          <rect x="460" y="48" width="240" height="38" rx="4" fill="#c5cdd0"/>
+          <rect x="460" y="130" width="240" height="38" rx="4" fill="#c5cdd0"/>
+          <path d="M490 60 V74 M530 60 V74 M570 60 V74 M610 60 V74 M650 60 V74 M490 142 V156 M530 142 V156 M570 142 V156 M610 142 V156 M650 142 V156" stroke="#a4522a" stroke-width="4"/>
+
+          <!-- 압연 롤 -->
+          <g class="spin back"><circle cx="790" cy="62" r="38" fill="#87939a"/><path d="M790 34 V90" stroke="#edf0ef" stroke-width="4"/></g>
+          <g class="spin"><circle cx="790" cy="152" r="38" fill="#87939a"/><path d="M790 124 V180" stroke="#edf0ef" stroke-width="4"/></g>
+
+          <!-- 감김 롤 -->
+          <g class="spin">
+            <circle cx="1070" cy="180" r="76" fill="#20262a"/>
+            <circle cx="1070" cy="180" r="52" fill="none" stroke="#d08a5c" stroke-width="2"/>
+            <circle cx="1070" cy="180" r="24" fill="#ffffff"/>
+            <path d="M1070 156 V204 M1046 180 H1094" stroke="#20262a" stroke-width="4"/>
+          </g>
+
+          <g text-anchor="middle">
+            <text x="130" y="282">구리 포일</text>
+            <text x="350" y="282">코팅</text>
+            <text x="580" y="282">건조</text>
+            <text x="790" y="282">압연</text>
+            <text x="1070" y="282">전극 롤</text>
+          </g>
+        </svg>
+      </div>
+
+        <div class="phase">
+          <h2>1. 전극 공정</h2>
+          <ol>
+            <li><strong>믹싱</strong>활물질, 도전재, 바인더를 섞어 슬러리를 만듭니다.</li>
+            <li><strong>코팅과 건조</strong>금속 포일에 슬러리를 고르게 바르고 말립니다.</li>
+            <li><strong>압연과 절단</strong>전극을 눌러 밀도를 높이고 필요한 폭으로 자릅니다.</li>
+          </ol>
+        </div>
+        <div class="phase">
+          <h2>2. 조립 공정</h2>
+          <ol>
+            <li><strong>적층 또는 권취</strong>양극, 분리막, 음극을 쌓거나 말아 줍니다.</li>
+            <li><strong>탭 용접과 포장</strong>전류가 흐를 단자를 잇고 케이스에 넣습니다.</li>
+            <li><strong>전해액 주입</strong>이온이 이동할 수 있도록 전해액을 채웁니다.</li>
+          </ol>
+        </div>
+        <div class="phase">
+          <h2>3. 활성화 공정</h2>
+          <ol>
+            <li><strong>화성</strong>첫 충전으로 음극 표면에 보호막을 형성합니다.</li>
+            <li><strong>에이징</strong>일정 기간 보관하며 셀을 안정시킵니다.</li>
+            <li><strong>검사</strong>용량, 저항, 전압 등을 확인해 불량을 골라냅니다.</li>
+          </ol>
+        </div>
+        <a class="button" href="program.html">교육 프로그램 보기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot"><a href="index.html">첫 화면으로</a></div>
+  </footer>
+
+  <script src="contact.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>포트폴리오 | 배터리 공정 교육</title>
+  <meta name="description" content="배터리 교육 프로젝트와 연구, 수상 기록">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="home.css?v=4">
+</head>
+<body class="sub">
+  <div class="sky">
+    <header class="wrap top">
+      <a class="brand" href="index.html">메인</a>
+      <nav>
+        <a href="program.html">교육 프로그램</a>
+        <a href="process.html">공정 순서</a>
+        <a href="program.html#lab">실습실</a>
+        <a href="coin-cell.html">코인셀 제작 과정<small>준비 중</small></a>
+        <a href="video.html">영상</a>
+        <a href="portfolio.html" aria-current="page">포트폴리오</a>
+        <a href="index.html#contact">연락처</a>
+      </nav>
+    </header>
+    <div class="wrap lead">
+      <h1>포트폴리오</h1>
+      <p>프로젝트와 연구, 수상 기록입니다.</p>
+    </div>
+  </div>
+
+  <main>
+    <section class="block white" id="portfolio">
+      <div class="wrap pair">
+        <img src="images/panel-portfolio.jpg" width="760" height="900" alt="무대에서 아이디어를 발표하는 모습">
+        <div>
+        <dl class="folio">
+          <div><dt>프로젝트</dt><dd><a href="program.html">배터리 공정 교육 프로그램</a><br><a href="program.html#lab">XRD · 라만 실습실</a></dd></div>
+        </dl>
+        <!-- 관리 화면에서 '공개'일 때는 보기 버튼, 비공개일 때는 문의 버튼이 보입니다 -->
+        <p class="soon" style="margin-bottom: 20px"><span id="folio-closed">포트폴리오는 지금 비공개이며, 필요하시면 문의해 주세요.</span></p>
+        <a class="button" id="try-portfolio" href="https://battery-edu.dleotjd9896.workers.dev/portfolio" hidden>프로필 · 포트폴리오 보기</a>
+        <a class="button" id="ask-portfolio" data-ask href="index.html#contact">문의하기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot"><a href="index.html">첫 화면으로</a></div>
+  </footer>
+
+  <script>
+    // 관리 화면의 공개/비공개에 따라 버튼을 바꿉니다
+    fetch("https://battery-edu.dleotjd9896.workers.dev/status")
+      .then((response) => response.json())
+      .then((status) => {
+        document.getElementById("try-portfolio").hidden = status.portfolio !== true;
+        document.getElementById("ask-portfolio").hidden = status.portfolio === true;
+        document.getElementById("folio-closed").hidden = status.portfolio === true;
+      })
+      .catch(() => {});
+  </script>
+  <script src="contact.js?v=1"></script>
+</body>
+</html>
