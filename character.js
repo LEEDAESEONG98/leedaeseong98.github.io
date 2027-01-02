@@ -4,6 +4,7 @@ import * as THREE from "three";
 const stage = document.getElementById("stage");
 const toggle = document.getElementById("toggle");
 const legend = document.getElementById("legend");
+const first = document.querySelector(".first");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const birth = !still; // 탄생 장면 (움직임 줄이기를 켠 기기에서는 생략)
@@ -20,8 +21,8 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 60);
-camera.position.set(0, 3.1, 13.5);
-camera.lookAt(0, 1.55, 0);
+camera.position.set(0, 3.5, 13.5);
+camera.lookAt(0, 2.05, 0);
 
 // ── 조명: 금속에 비칠 스튜디오를 직접 만듭니다 ──
 {
@@ -459,6 +460,7 @@ const part = (from, to) => Math.min(1, Math.max(0, (bornFor - from) / (to - from
 
 function startBirth() {
   bornFor = 0;
+  first.classList.remove("lit"); // 다시 어두운 공장으로
   bareFrom = travel;
   bare.visible = true;
   setOpen(false);
@@ -572,7 +574,7 @@ function animate(dt) {
     const before = bornFor;
     bornFor += dt;
     makeBattery();
-    if (before < LIVE + 0.15 && bornFor >= LIVE + 0.15) chargeFrom = time;
+    if (before < LIVE + 0.15 && bornFor >= LIVE + 0.15) { chargeFrom = time; first.classList.add("lit"); }
     if (before < LIVE + 0.8 && bornFor >= LIVE + 0.8) { waveUntil = time + 2.4; nextAct = time + 10; }
     const text = STEPS.findLast(([at]) => bornFor >= at)[1];
     if (caption.textContent !== text) caption.textContent = text;
@@ -726,14 +728,17 @@ function resize() {
   renderer.setPixelRatio(sharp);
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  const wide = camera.aspect > 1.25;
-  camera.position.z = wide ? 13.5 : Math.max(11.5, 10.2 / Math.min(1, camera.aspect));
+  const wide = innerWidth > 820; // 글이 왼쪽, 캐릭터가 오른쪽인 배치
+  camera.position.z = wide ? Math.max(12.1, 17 / camera.aspect) : Math.max(11.5, 10.2 / Math.min(1, camera.aspect));
   camera.updateProjectionMatrix();
   const visible = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
   homeX = wide ? Math.min(visible * 0.235, 3.6) : 0;
 }
 function placeCaption() {
-  const p = new THREE.Vector3(homeX, 3.75, 0).project(camera);
+  const p = new THREE.Vector3(homeX, 4.3, 0).project(camera);
+  const glowAt = new THREE.Vector3(homeX, 1.6, 0).project(camera);
+  first.style.setProperty("--x", ((glowAt.x + 1) / 2) * stage.clientWidth + "px");
+  first.style.setProperty("--y", stage.offsetTop + ((1 - glowAt.y) / 2) * stage.clientHeight + "px");
   caption.style.left = ((p.x + 1) / 2) * stage.clientWidth + "px";
   caption.style.top = stage.offsetTop + ((1 - p.y) / 2) * stage.clientHeight + "px";
 }
@@ -767,7 +772,7 @@ resize();
 placeCaption();
 toggle.hidden = false;
 if (birth) { startBirth(); replay.hidden = false; replay.addEventListener("click", startBirth); }
-if (still) settle();
+if (still) { first.classList.add("lit"); settle(); }
 else {
   let last = 0, visible = true;
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(stage);

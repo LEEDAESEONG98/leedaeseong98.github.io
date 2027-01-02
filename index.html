@@ -8,41 +8,60 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="home.css?v=1">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }</script>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js">
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.min.js">
 </head>
 <body>
-  <header class="wrap top">
-    <!-- 사이트 이름을 정하면 여기와 아래 footer, title을 바꾸세요 -->
-    <a class="brand" href="index.html">배터리 공정 교육</a>
-    <nav>
-      <a href="#program">교육 프로그램</a>
-      <a href="#lab">실습실</a>
-      <a href="#coin">전극 만들기</a>
-      <a href="#video">영상</a>
-      <a href="#portfolio">포트폴리오</a>
-      <a href="#contact">연락처</a>
-    </nav>
-  </header>
-
   <main>
     <section class="first">
+      <div class="light" aria-hidden="true"></div>
+      <header>
+        <!-- 사이트 이름을 정하면 여기와 아래 footer, title을 바꾸세요 -->
+        <a class="brand" href="index.html">배터리 공정 교육</a>
+        <nav>
+          <a href="#program">교육 프로그램</a>
+          <a href="#lab">실습실</a>
+          <a href="#coin">전극 만들기</a>
+          <a href="#video">영상</a>
+          <a href="#portfolio">포트폴리오</a>
+          <a href="#contact">연락처</a>
+        </nav>
+      </header>
       <canvas id="stage" role="img" aria-label="슬러리에서 시작해 완성된 뒤 전극 위를 걷는 원통형 배터리 캐릭터"></canvas>
       <div id="step" aria-hidden="true"></div>
-      <div class="wrap">
+      <div class="copy">
         <h1>배터리 공정,<br>직접 해보며<br>배웁니다</h1>
         <p>전극을 만드는 일부터 완성된 셀을 검사하는 일까지, 배터리가 만들어지는 과정을 화면에서 체험하는 교육 프로그램입니다.</p>
         <div class="actions">
           <a class="button" href="#program">프로그램 살펴보기</a>
           <button class="button quiet" id="toggle" type="button" aria-expanded="false" aria-controls="legend" hidden>배터리 속 보기</button>
-          <button class="button quiet" id="replay" type="button" hidden>탄생 장면 다시 보기</button>
+          <button class="button quiet" id="replay" type="button" hidden>처음부터 다시 보기</button>
         </div>
         <ul id="legend"><li><i class="anode"></i>음극</li><li><i class="separator"></i>분리막</li><li><i class="cathode"></i>양극</li></ul>
       </div>
     </section>
 
+    <section class="panels" aria-label="둘러보기">
+      <a class="to-program" href="#program">
+        <img src="images/panel-program.jpg" width="688" height="655" alt="전극 롤을 누르는 압연 설비의 3D 화면">
+        <span><strong>교육 프로그램</strong><em>배터리 공장을 3D로 둘러봅니다</em></span>
+      </a>
+      <a href="#coin">
+        <img src="images/panel-coin.jpg" width="720" height="675" alt="장갑 낀 손으로 포일에 슬러리를 올리는 모습">
+        <span><strong>전극 만들기</strong><em>실험실에서 직접 만든 과정입니다</em></span>
+      </a>
+      <a href="#video">
+        <img src="images/panel-video.jpg" width="508" height="710" alt="전극 롤이 이어지는 배터리 공장 영상 장면">
+        <span><strong>영상</strong><em>전체 공정을 21분에 담았습니다</em></span>
+      </a>
+      <a class="to-portfolio" href="#portfolio">
+        <img src="images/panel-portfolio.jpg" width="760" height="900" alt="무대에서 아이디어를 발표하는 모습">
+        <span><strong>포트폴리오</strong><em>프로젝트와 연구, 수상 기록입니다</em></span>
+      </a>
+    </section>
     <section class="process">
       <div class="wrap">
         <div class="intro">
@@ -228,15 +247,17 @@
       </div>
     </section>
 
-    <section class="block" id="contact">
-      <div class="wrap">
-        <h2>연락처</h2>
-        <p>프로그램 시연이나 협업에 관해 편하게 연락해 주세요.</p>
-        <p style="color: var(--graphite); font-size: 1.15rem; line-height: 2">
-          전화 <a href="tel:+821075452910" style="color: inherit; font-weight: 600">010-7545-2910</a><br>
-          이메일 <a href="mailto:dleotjd9896@gmail.com" style="color: inherit; font-weight: 600">dleotjd9896@gmail.com</a>
-        </p>
-        <a class="button" href="https://github.com/LEEDAESEONG98">GitHub에서 보기</a>
+    <section class="reach" id="contact">
+      <div class="row">
+        <div>
+          <h2>시연이나 협업,<br>편하게 연락 주세요</h2>
+          <p>번호나 주소를 누르면 바로 연결됩니다.</p>
+        </div>
+        <address>
+          <a href="tel:+821075452910"><span>전화</span><b>010-7545-2910</b></a>
+          <a href="mailto:dleotjd9896@gmail.com"><span>이메일</span><b>dleotjd9896@gmail.com</b></a>
+          <a href="https://github.com/LEEDAESEONG98"><span>GitHub</span><b>LEEDAESEONG98</b></a>
+        </address>
       </div>
     </section>
   </main>
@@ -263,7 +284,7 @@
   </script>
   <script type="module">
     // 3D를 쓸 수 없는 기기에서는 캐릭터 자리를 비우고 글만 보여줍니다
-    import("./character.js?v=2").catch(() => document.querySelector(".first").classList.add("plain"));
+    import("./character.js?v=3").catch(() => document.querySelector(".first").classList.add("plain", "lit"));
   </script>
 </body>
 </html>

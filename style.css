@@ -81,33 +81,7 @@ h1 {
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
 
-/* 첫 화면의 배터리 캐릭터 (character.js) */
-.first { position: relative; overflow: hidden; height: clamp(600px, calc(100vh - 76px), 820px); }
-#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
-.first .wrap { position: relative; padding-top: clamp(20px, 5vh, 72px); pointer-events: none; }
-.first .wrap > * { width: fit-content; pointer-events: auto; }
-.first h1 { max-width: 8.6em; }
-.first p { max-width: 25em; margin: 0 0 28px; color: var(--muted); }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; }
-button.button { cursor: pointer; }
-#step { position: absolute; transform: translate(-50%, -50%); font-weight: 600; font-size: 1.1rem; white-space: nowrap; pointer-events: none; }
 [hidden] { display: none !important; }
-.first .button.quiet { padding: 12px 22px; }
-#legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 22px 0 0; padding: 0; list-style: none; font-weight: 500; visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s, visibility .3s; }
-#legend.on { visibility: visible; opacity: 1; transform: none; }
-#legend li { display: flex; align-items: center; gap: 8px; }
-#legend i { width: 22px; height: 14px; border-radius: 2px; }
-.anode { background: linear-gradient(#262c30 35%, #e08a53 35% 65%, #262c30 65%); }
-.separator { background: #fbf8f1; box-shadow: inset 0 0 0 1px var(--line); }
-.cathode { background: linear-gradient(#6c8794 35%, #eef2f3 35% 65%, #6c8794 65%); }
-@media (max-width: 820px) {
-  .first { height: auto; display: flex; flex-direction: column; }
-  .first .wrap { padding-top: 24px; width: 100%; }
-  #stage { position: relative; inset: auto; height: 380px; margin-top: 0; }
-}
-@media (prefers-reduced-motion: reduce) { #legend { transition: none; } }
-.first.plain { height: auto; padding-bottom: 72px; }
-.first.plain #stage, .first.plain #step, .first.plain button, .first.plain #legend { display: none; }
 
 /* 공정 순서 */
 .process { background: var(--surface); padding-block: 72px; }
