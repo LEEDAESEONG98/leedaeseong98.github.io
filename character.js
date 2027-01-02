@@ -308,24 +308,29 @@ class Limb {
   set(a, mid, b) {
     this.curve.v0.copy(a); this.curve.v1.copy(mid); this.curve.v2.copy(b);
     this.mesh.geometry.dispose();
-    this.mesh.geometry = new THREE.TubeGeometry(this.curve, 14, this.radius, 10);
+    this.mesh.geometry = new THREE.TubeGeometry(this.curve, 22, this.radius, 14);
   }
 }
 const arms = [-1, 1].map((sign) => {
   const hand = new THREE.Group();
-  add(hand, new THREE.SphereGeometry(0.2, 32, 24), cream).scale.set(1, 1.08, 0.82);
-  const thumb = add(hand, new THREE.CapsuleGeometry(0.068, 0.1, 8, 16), cream, -sign * 0.15, 0.1, 0.07);
-  thumb.rotation.z = sign * 0.7;
-  const fingers = [-1, 0, 1].map((i) => {
-    const finger = add(hand, new THREE.CapsuleGeometry(0.066, 0.1, 8, 16), cream, i * 0.105, 0.2 - Math.abs(i) * 0.025, 0);
-    finger.userData.i = i;
-    return finger;
-  });
-  const cuff = add(hand, new THREE.TorusGeometry(0.115, 0.045, 14, 32), cream, 0, -0.17);
+  add(hand, new THREE.SphereGeometry(0.19, 32, 24), cream).scale.set(1, 0.98, 0.7);
+  // 손가락은 두 마디이고, 뿌리와 가운데 마디에서 굽습니다
+  const digit = (x, y, z, radius, long) => {
+    const root = new THREE.Group(), tip = new THREE.Group();
+    root.position.set(x, y, z);
+    add(root, new THREE.CapsuleGeometry(radius, long, 8, 18), cream, 0, long / 2);
+    tip.position.y = long;
+    add(tip, new THREE.CapsuleGeometry(radius, long * 0.8, 8, 18), cream, 0, long * 0.4);
+    root.add(tip);
+    hand.add(root);
+    return { root, tip };
+  };
+  const thumb = digit(-sign * 0.11, -0.05, 0.035, 0.064, 0.11);
+  const fingers = [-1, 0, 1].map((i) => ({ i, ...digit(i * 0.112, 0.09 - Math.abs(i) * 0.025, 0, 0.065, i ? 0.115 : 0.13) }));  const cuff = add(hand, new THREE.TorusGeometry(0.115, 0.045, 14, 32), cream, 0, -0.17);
   cuff.rotation.x = Math.PI / 2;
   body.add(hand);
   add(body, new THREE.SphereGeometry(0.13, 24, 18), rubber, sign * 0.98, 1.3, 0.05);
-  return { sign, hand, fingers, limb: new Limb(body, 0.075), shoulder: new THREE.Vector3(sign * 1.0, 1.3, 0.05), at: new THREE.Vector3(sign * 1.35, 0.7, 0.2) };
+  return { sign, hand, thumb, fingers, limb: new Limb(body, 0.075), shoulder: new THREE.Vector3(sign * 1.0, 1.3, 0.05), at: new THREE.Vector3(sign * 1.35, 0.7, 0.2) };
 });
 const legs = [-1, 1].map((sign) => {
   const foot = new THREE.Group();
@@ -551,7 +556,8 @@ let homeX = 0, phase = 0, travel = 0, time = 0, entered = still || birth ? 1 : 0
 let jumpAt = -10, waveUntil = 0, opened = false, openedAt = 0, nextBlink = 2, blinkAt = -10, nextAct = 9, act = 0, spinAt = -10;
 const DIR = -1, STRIDE = 0.4, STEP = 5.6;
 const V = () => new THREE.Vector3();
-const hip = V(), ankle = V(), knee = V(), elbow = V(), want = V();
+const hip = V(), ankle = V(), knee = V(), elbow = V(), want = V(), wrist = V();
+const aim = V(), across = V(), palm = V(), turned = new THREE.Quaternion(), basis = new THREE.Matrix4();
 
 function setOpen(value) {
   if (value && bornFor < LIVE + 0.8) return;
@@ -673,11 +679,11 @@ function animate(dt) {
 
   // 팔
   for (const arm of arms) {
-    const { sign, hand, fingers, limb, shoulder, at } = arm;
+    const { sign, hand, thumb, fingers, limb, shoulder, at } = arm;
     const swing = Math.cos(phase) * sign;
     want.set(sign * (1.36 + beat * 0.03), 0.7 + Math.abs(swing) * 0.14, 0.12 + swing * 0.62).multiplyScalar(pace)
       .addScaledVector(want.clone().set(sign * 1.42, 0.62 + breath * 3, 0.18), 1 - pace);
-    if (sign === 1) want.lerp(elbow.set(1.62 + Math.sin(time * 11) * 0.2, 2.2, 0.3), pose.wave);
+    if (sign === 1) want.lerp(elbow.set(1.66 + Math.sin(time * 9.5) * 0.25, 2.2, 0.3), pose.wave);
     want.lerp(elbow.set(sign * 1.72, 1.62 + Math.sin(time * 3 + sign) * 0.05, 0.42), pose.show);
     if (air > 0) { want.y += air * 0.75; want.x += sign * air * 0.12; }
     const quick = 1 - Math.exp(-16 * dt);
@@ -685,14 +691,41 @@ function animate(dt) {
     if (grow < 1) at.lerp(shoulder, 1 - grow);
     hand.visible = limb.mesh.visible = grow > 0.02;
     hand.scale.setScalar(clamp(grow, 0.01, 1.2));
-    elbow.copy(shoulder).lerp(at, 0.5);
-    elbow.x += sign * 0.26;
-    elbow.y -= 0.2;
-    limb.set(shoulder, elbow, at);
+    // 손은 아래팔이 뻗은 방향을 따라가고, 팔은 손목에서 끝납니다
+    const size = clamp(grow, 0.01, 1.2), up = clamp((at.y - 1) / 0.9, 0, 1);
+    const side = ease(clamp(1 - Math.abs(at.y - 1.25) / 0.55, 0, 1)); // 옆으로 뻗은 정도
     hand.position.copy(at);
-    const up = clamp((at.y - 1) / 0.9, 0, 1);
-    for (const finger of fingers) finger.rotation.z = -finger.userData.i * (0.12 + up * 0.3);
-    hand.rotation.set(0, 0, THREE.MathUtils.lerp(sign * Math.PI * 0.94, -sign * 0.35, up) + (sign === 1 ? Math.sin(time * 11) * 0.28 * pose.wave : 0));
+    hand.position.x += sign * side * 0.2 * Math.min(1, grow);
+    elbow.copy(shoulder).lerp(hand.position, 0.5);
+    elbow.x += sign * (0.2 + up * 0.16) * (1 - side);
+    elbow.y -= 0.06 + up * 0.22;
+    aim.subVectors(hand.position, elbow);
+    const reach = aim.length();
+    if (reach < 0.01) aim.set(sign * 0.3, -1, 0);
+    aim.normalize();
+
+    // 들면 손바닥이 앞을, 내리면 엄지가 몸 앞쪽을 향합니다
+    const hang = 1 - ease(clamp((at.y - 0.8) / 0.5, 0, 1));
+    palm.set(-sign * 0.8 * hang, 0, 1 - 1.6 * hang);
+    across.crossVectors(aim, palm).normalize();
+    palm.crossVectors(across, aim);
+    turned.copy(hand.quaternion);
+    hand.quaternion.setFromRotationMatrix(basis.makeBasis(across, aim, palm));
+    hand.rotateZ(-sign * 0.3 * pose.show - (sign === 1 ? Math.sin(time * 9.5 - 0.9) * 0.3 * pose.wave : 0));
+    if (!still) hand.quaternion.copy(turned.slerp(hand.quaternion, 1 - Math.exp(-12 * dt)));
+    // 팔 끝은 늘 소매 한가운데로 들어갑니다
+    aim.set(0, 1, 0).applyQuaternion(hand.quaternion);
+    elbow.copy(hand.position).addScaledVector(aim, -Math.max(reach, 0.3 * size));
+    wrist.copy(hand.position).addScaledVector(aim, -0.16 * size);
+    limb.set(shoulder, elbow, wrist);
+    // 내린 손은 힘을 빼고 살짝 굽히고, 든 손은 활짝 폅니다
+    const rest = 1 - up, flick = sign === 1 ? Math.sin(time * 9.5 - 1.6) * 0.1 * pose.wave : 0;
+    for (const { i, root, tip } of fingers) {
+      root.rotation.set(0.06 + rest * (0.3 + i * sign * 0.07), 0, -i * (0.1 + up * 0.2) - flick);
+      tip.rotation.x = 0.06 + rest * (0.5 + i * sign * 0.08);
+    }
+    thumb.root.rotation.set(0.1 + rest * 0.2, 0, sign * (0.95 - rest * 0.45));
+    thumb.tip.rotation.z = -sign * (0.25 + rest * 0.1);
   }
 
   // 다리
