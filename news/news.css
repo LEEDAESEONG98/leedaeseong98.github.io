@@ -1,0 +1,29 @@
+/* 배터리 뉴스 (style.css, home.css 다음에 불러옵니다) */
+.paper { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px 72px; align-items: start; }
+.paper time { color: var(--muted); font-weight: 600; }
+.paper #issue > h2 { margin: 6px 0 16px; }
+.paper #issue > p { font-size: 1.1rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.tags button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--ink); border-radius: 4px; background: transparent; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
+.tags button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.story { padding-block: 36px; border-top: 1px solid var(--line); }
+.story .tag { color: #0b6796; font-weight: 700; }
+.story h3 { margin: 4px 0 12px; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.35; letter-spacing: -0.02em; }
+.story p { max-width: 38em; margin: 0 0 16px; color: var(--ink); }
+.story .easy { padding: 16px 20px; border-radius: 6px; background: var(--core); }
+.story .easy b { display: block; }
+.story .from { margin: 0; font-size: .95rem; color: var(--muted); }
+.story .from a { margin-right: 14px; text-underline-offset: 4px; }
+.bars { margin: 0 0 20px; }
+.bars figcaption { margin-bottom: 10px; font-weight: 600; }
+.bars div { display: grid; grid-template-columns: 9em minmax(0, 1fr) 6em; gap: 12px; align-items: center; padding-block: 4px; }
+.bars i { display: block; height: 22px; border-radius: 3px; background: var(--tone); }
+.bars b { text-align: right; white-space: nowrap; }
+.paper aside h2 { font-size: 1.25rem; }
+.paper aside ol { margin: 0 0 28px; padding: 0; list-style: none; }
+.paper aside li { border-top: 1px solid var(--line); }
+.paper aside li a { display: block; padding-block: 12px; line-height: 1.5; text-decoration: none; }
+.paper aside li a:hover, .paper aside li a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.paper aside time { display: block; font-size: .9rem; }
+.paper .how { margin: 0; font-size: .92rem; }
+@media (max-width: 860px) { .paper { grid-template-columns: minmax(0, 1fr); } .bars div { grid-template-columns: 6.5em minmax(0, 1fr) 5.5em; } }

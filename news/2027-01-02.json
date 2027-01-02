@@ -1,0 +1,169 @@
+{
+  "date": "2027-01-02",
+  "title": "나트륨 배터리가 전력망으로, K배터리는 ESS로",
+  "summary": "CATL이 나트륨 배터리 저장장치를 처음 출하했고, 국내 배터리 기업은 전기차에서 에너지저장장치(ESS)로 무게중심을 옮기고 있습니다. 지난 12월의 주요 소식을 모았습니다.",
+  "stories": [
+    {
+      "tag": "기술",
+      "title": "CATL, 나트륨이온 저장장치 첫 출하",
+      "body": "중국 CATL이 12월 나트륨이온 배터리 저장장치의 양산을 시작하고 첫 물량을 허베이성의 저장소로 보냈습니다. 이 저장소는 전체 400MWh 가운데 40MWh를 나트륨이온으로, 나머지는 LFP 배터리로 채웁니다. 가격은 아직 LFP보다 비싸다는 보도가 나옵니다.",
+      "easy": "나트륨은 소금에 들어 있는 흔한 원소입니다. 리튬보다 구하기 쉽지만 같은 무게에 담는 전기가 적어, 무거워도 괜찮은 전력 저장용부터 쓰입니다.",
+      "sources": [
+        {
+          "name": "CnEVPost",
+          "url": "https://cnevpost.com/2026/12/10/catl-begins-batch-production-sodium-ion-energy-storage-systems/",
+          "evidence": "CATL이 나트륨이온 저장장치 양산을 시작하고 첫 물량을 출하"
+        },
+        {
+          "name": "SMM",
+          "url": "https://news.metal.com/newscontent/AJCHDYMND7CD7C6RZ4TF5LTN775FZE52CBZSCXQ-smm-ess-flash-catl-ships-first-sodium-ion-storage-systems-to-hebei-hybrid-plant",
+          "evidence": "허베이 런추 저장소 100MW/400MWh, 그중 나트륨이온 40MWh, 12월 출하"
+        },
+        {
+          "name": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/CATL-ships-first-sodium-ion-grid-battery-at-twice-LFP-price-with-winter-as-the-payback-test.1485376.0.html",
+          "evidence": "기사 제목에서 나트륨이온 가격이 LFP보다 높다고 밝힘"
+        }
+      ]
+    },
+    {
+      "tag": "시장",
+      "title": "중국 밖에서도 CATL이 국내 3사 합계를 앞질러",
+      "body": "SNE리서치 집계에서 2026년 1~10월 중국을 뺀 세계 전기차 배터리 사용량은 488.3GWh로 1년 전보다 28.4% 늘었습니다. CATL은 160.5GWh를 기록한 반면, LG에너지솔루션·SK온·삼성SDI의 합계는 124.7GWh로 12.2% 줄었습니다.",
+      "chart": {
+        "title": "2026년 1~10월 중국 외 시장 배터리 사용량",
+        "unit": "GWh",
+        "rows": [
+          [
+            "CATL",
+            160.5
+          ],
+          [
+            "국내 3사 합계",
+            124.7
+          ]
+        ]
+      },
+      "easy": "전기차 시장은 커졌는데 국내 기업이 공급한 양은 오히려 줄었다는 뜻입니다.",
+      "sources": [
+        {
+          "name": "헤럴드경제",
+          "url": "https://biz.heraldcorp.com/article/10958901",
+          "evidence": "2026년 1~10월 중국 외 시장 488.3GWh, 전년 대비 28.4% 증가. CATL 160.5GWh로 국내 3사 합산을 웃돎"
+        },
+        {
+          "name": "아시아경제",
+          "url": "https://view.asiae.co.kr/article/2026120410521929708",
+          "evidence": "국내 3사 비중국 시장 사용량 124.7GWh, 전년 대비 12.2% 감소"
+        }
+      ]
+    },
+    {
+      "tag": "기업",
+      "title": "국내 배터리 3사, 전기차에서 ESS로 무게중심 이동",
+      "body": "전기차 수요가 기대보다 더디게 늘면서 국내 3사가 ESS 생산을 키우고 있습니다. 삼성SDI는 GM과 함께 짓던 미국 인디애나 공장의 GM 지분 49.99%를 인수해 단독으로 운영하고, 완공 뒤 ESS용 배터리부터 만들 계획입니다.",
+      "easy": "ESS는 건물이나 발전소 옆에 두는 아주 큰 보조배터리입니다. 태양광처럼 들쭉날쭉한 전기를 모아 두었다가 필요할 때 씁니다.",
+      "sources": [
+        {
+          "name": "신아일보",
+          "url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5099247",
+          "evidence": "국내 배터리 3사의 성장축이 전기차에서 ESS로 이동"
+        },
+        {
+          "name": "CEO스코어데일리",
+          "url": "https://www.ceoscoredaily.com/page/view/2026081113501551418",
+          "evidence": "삼성SDI가 GM 지분 49.99%를 전량 인수해 단독 운영으로 전환"
+        }
+      ]
+    },
+    {
+      "tag": "원재료",
+      "title": "탄산리튬 가격, 5월 고점의 절반 아래로",
+      "body": "한국광해광업공단 자료를 인용한 보도에 따르면 탄산리튬 가격은 5월 kg당 23.75달러에서 12월 16일 10.95달러로 53.9% 내렸습니다. 양극재 기업은 비쌀 때 사 둔 원료를 먼저 써야 해 수익 회복이 늦어질 수 있습니다.",
+      "chart": {
+        "title": "탄산리튬 kg당 가격",
+        "unit": "달러",
+        "rows": [
+          [
+            "5월",
+            23.75
+          ],
+          [
+            "12월 16일",
+            10.95
+          ]
+        ]
+      },
+      "easy": "탄산리튬은 양극재를 만드는 핵심 원료입니다. 비싸게 산 재료로 만든 제품을 싼 시세에 맞춰 팔면 남는 돈이 줄어듭니다.",
+      "sources": [
+        {
+          "name": "대한경제",
+          "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612171405447810809",
+          "evidence": "5월 kg당 23.75달러까지 올랐던 탄산리튬 가격이 12월 16일 10.95달러로 53.9% 하락"
+        }
+      ]
+    },
+    {
+      "tag": "연구",
+      "title": "요오드로 전고체 배터리의 덴드라이트를 억제",
+      "body": "전고체 리튬금속 배터리에서 요오드가 리튬의 뾰족한 성장을 막는다는 연구가 Nature Communications에 실렸습니다. 요오드가 먼저 반응해 요오드화리튬이 많은 보호층을 만드는 방식이며, 낮은 압력에서도 작동하는 황화물계 셀을 목표로 합니다.",
+      "easy": "덴드라이트는 충전할 때 자라는 나뭇가지 모양의 리튬입니다. 반대쪽 전극에 닿으면 합선이 일어나므로, 보호층으로 자라지 못하게 막는 것입니다.",
+      "sources": [
+        {
+          "name": "Nature Communications",
+          "url": "https://www.nature.com/articles/s41467-026-81238-5",
+          "evidence": "낮은 압력의 황화물계 전고체 리튬금속 전지, 요오드가 희생제로 작용해 요오드화리튬이 풍부한 계면층을 형성"
+        }
+      ]
+    },
+    {
+      "tag": "기술",
+      "title": "광저우차, 전고체 배터리 차량 시험 목표를 철회",
+      "body": "중국 광저우차(GAC)가 60Ah가 넘는 전고체 파우치 셀을 연속으로 만들었다고 밝혔습니다. 다만 수명과 셀마다의 품질 일관성이 자동차 양산 기준에 못 미쳐, 2026년에 소량을 차에 실어 시험하려던 목표는 접었습니다. 새 일정은 내놓지 않았습니다.",
+      "easy": "시험용으로 잘 만든 배터리와 똑같은 품질로 수없이 찍어 내는 배터리는 다릅니다. 전고체는 아직 두 번째 단계를 넘지 못했다는 뜻입니다.",
+      "sources": [
+        {
+          "name": "CarNewsChina",
+          "url": "https://carnewschina.com/2026/12/25/gac-solid-state-battery-drops-2026-target/",
+          "evidence": "GAC가 2026년 전고체 배터리 차량 시험 목표를 철회, 수명과 셀 일관성이 양산 요구에 미달"
+        },
+        {
+          "name": "Battery-Tech",
+          "url": "https://battery-tech.net/battery-markets-news/gac-solid-state-battery-trial-target/",
+          "evidence": "60Ah 셀을 만들었지만 2026년 전고체 시험 목표를 접음"
+        }
+      ]
+    },
+    {
+      "tag": "정책",
+      "title": "미 국방부, 배터리 공장에 2억 5천만 달러 조건부 대출",
+      "body": "미국 국방부가 포지 나노 홀딩스의 노스캐롤라이나 모리스빌 배터리 공장 확장에 2억 5천만 달러를 조건부로 빌려주기로 했습니다. 국방부는 이 사업으로 미국 안에 연간 3GWh가 넘는 셀 생산 능력이 생긴다고 설명했습니다.",
+      "easy": "배터리를 군사와 안보에도 필요한 물자로 보고, 미국 안에서 직접 만들 수 있게 정부가 돈을 빌려주는 것입니다.",
+      "sources": [
+        {
+          "name": "Washington Times",
+          "url": "https://www.washingtontimes.com/news/2027/jan/1/pentagon-awards-250-million-conditional-loan-north-carolina-advanced/",
+          "evidence": "포지 나노 모리스빌 공장 확장에 2억 5천만 달러(250 million) 조건부 대출, 연간 3GWh 이상의 셀 생산 능력"
+        }
+      ]
+    },
+    {
+      "tag": "정책",
+      "title": "국내생산세액공제, 현금으로 돌려받지 못하는 한계 지적",
+      "body": "이차전지 등을 국내에서 만들면 세금을 깎아 주는 국내생산세액공제를 두고 실효성 지적이 나왔습니다. 적자인 기업은 낼 세금이 적어 혜택을 받기 어렵기 때문에, 업계는 공제액을 현금으로 돌려주는 방식을 요구하고 있습니다.",
+      "easy": "할인 쿠폰을 받았는데 살 물건이 없는 상황과 비슷합니다. 그래서 쿠폰 대신 현금으로 달라는 요구입니다.",
+      "sources": [
+        {
+          "name": "CEO스코어데일리",
+          "url": "https://www.ceoscoredaily.com/page/view/2026120817133503737",
+          "evidence": "국내 생산세액공제 실효성 지적, 현금 환급 없는 세액공제의 한계"
+        },
+        {
+          "name": "데일리안",
+          "url": "https://www.dailian.co.kr/news/view/1724647/",
+          "evidence": "국내 배터리 업계가 세액공제 현금화와 소재·부품·장비 지원을 요구"
+        }
+      ]
+    }
+  ]
+}
